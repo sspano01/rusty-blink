@@ -1,0 +1,13 @@
+[package]
+name = "rusty-blink"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "0.2"
+stm32f4xx-hal = { version = "0.17", features = ["stm32f401", "rt"] }
+
+[profile.release]
+opt-level = "s"

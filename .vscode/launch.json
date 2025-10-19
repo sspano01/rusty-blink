@@ -1,0 +1,39 @@
+{
+  // Launch configurations for Cortex-M debug via ST-Link/OpenOCD + arm-none-eabi-gdb
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Cortex-Debug: OpenOCD (auto)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/target/thumbv7m-none-eabi/release/rusty-blink",
+      "device": "STM32F103C8T6",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f1x.cfg"
+      ],
+      "runToMain": true,
+      "svdFile": null,
+      "preLaunchTask": "cargo build (release)",
+      "showDevDebugOutput": "both",
+      "postRestartSessionCommands": [
+        "monitor reset halt"
+      ]
+    },
+    {
+      "name": "Cortex-Debug: Attach to OpenOCD",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/target/thumbv7m-none-eabi/release/rusty-blink",
+      "device": "STM32F103C8T6",
+      "gdbTarget": "localhost:3333",
+      "runToMain": true,
+      "preLaunchTask": "cargo build (release)",
+      "showDevDebugOutput": "both"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  { "key": "ctrl+b", "command": "multiCommand.localBuild" },
+  { "key": "ctrl+f", "command": "multiCommand.localFlash" },
+  { "key": "ctrl+a", "command": "multiCommand.localBuildFlash" }
+]

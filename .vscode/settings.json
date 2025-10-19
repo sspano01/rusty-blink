@@ -1,0 +1,16 @@
+{
+  "multiCommand.commands": [
+    {
+      "command": "multiCommand.localBuild",
+      "sequence": ["workbench.action.tasks.runTask", "Build (cargo release)"]
+    },
+    {
+      "command": "multiCommand.localFlash",
+      "sequence": ["workbench.action.tasks.runTask", "Flash firmware"]
+    },
+    {
+      "command": "multiCommand.localBuildFlash",
+      "sequence": ["workbench.action.tasks.runTask", "Build & Flash"]
+    }
+  ]
+}

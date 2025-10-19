@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build (cargo release)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["build", "--release"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Flash firmware",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["flash", "--chip", "STM32F401RE", "--release"],
+      "group": "none",
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Build & Flash",
+      "dependsOn": ["Build (cargo release)", "Flash firmware"],
+      "dependsOrder": "sequence",
+      "group": "none"
+    }
+  ]
+}
